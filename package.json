@@ -1,0 +1,15 @@
+{
+  "name": "thunderbird-material3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Thème Material Design 3 pour Thunderbird",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/roboto-flex": "^6.0.1",
+    "@material/material-color-utilities": "0.3.0",
+    "fflate": "^0.8.4"
+  }
+}

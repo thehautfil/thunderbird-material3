@@ -1,0 +1,541 @@
+/*
+ * Material Design 3 pour Thunderbird (ESR 153 et versions suivantes).
+ *
+ * Les variables --md-* (couleurs) sont ajoutées en tête par build.mjs.
+ * :root:root:root sert à passer devant les règles de Thunderbird, dont la
+ * plus précise pour les variables est :root[lwt-tree].
+ * Rien ne s'applique si l'utilisateur demande un contraste renforcé.
+ */
+
+@font-face {
+  font-family: "MD Roboto Flex";
+  font-weight: 100 1000;
+  src: url("fonts/roboto-flex-latin-ext.woff2") format("woff2");
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BD;
+}
+
+@font-face {
+  font-family: "MD Roboto Flex";
+  font-weight: 100 1000;
+  src: url("fonts/roboto-flex-latin.woff2") format("woff2");
+  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@media not (prefers-contrast) {
+  /* ------------------------------------------------------------ Variables */
+
+  :root:root:root {
+    --md-shape-xs: 4px;
+    --md-shape-s: 8px;
+    --md-shape-m: 12px;
+    --md-shape-l: 16px;
+    --md-shape-xl: 28px;
+    --md-shape-full: 1000px;
+    --md-gap: 8px;
+    --md-easing: cubic-bezier(0.2, 0, 0, 1);
+    --md-hover: color-mix(in srgb, currentColor 8%, transparent);
+    --md-pressed: color-mix(in srgb, currentColor 12%, transparent);
+    --md-elevation-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+    --md-elevation-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+
+    font-family: "MD Roboto Flex", Roboto, system-ui, sans-serif;
+    --transition-timing: var(--md-easing);
+
+    /* Surfaces et textes */
+    --layout-background-0: var(--md-surface);
+    --layout-background-1: var(--md-surface);
+    --layout-background-2: var(--md-surface-container);
+    --layout-background-3: var(--md-surface-container-high);
+    --layout-background-4: var(--md-surface-container-highest);
+    --layout-color-0: var(--md-on-surface);
+    --layout-color-1: var(--md-on-surface);
+    --layout-color-2: var(--md-on-surface-variant);
+    --layout-color-3: var(--md-on-surface-variant);
+    --layout-border-0: var(--md-outline-variant);
+    --layout-border-1: var(--md-outline-variant);
+    --layout-border-2: var(--md-outline);
+
+    --color-surface-base: var(--md-surface);
+    --color-surface-raised: var(--md-surface);
+    --color-surface-subtle: var(--md-surface-container-low);
+    --color-surface-lower: var(--md-surface-container);
+    --color-surface-deep: var(--md-surface-container-highest);
+    --color-surface-border: var(--md-outline-variant);
+    --color-surface-border-intense: var(--md-outline);
+    --color-text-base: var(--md-on-surface);
+    --color-text-secondary: var(--md-on-surface-variant);
+    --color-text-muted: var(--md-on-surface-variant);
+    --color-text-brand: var(--md-primary);
+    --color-text-highlight: var(--md-primary);
+    --color-text-critical: var(--md-error);
+    --color-primary-soft: var(--md-primary-container);
+    --color-primary-default: var(--md-primary);
+    --color-primary-hover: color-mix(in srgb, var(--md-primary) 92%, var(--md-on-primary));
+    --color-primary-pressed: color-mix(in srgb, var(--md-primary) 88%, var(--md-on-primary));
+
+    --selected-item-color: var(--md-primary);
+    --selected-item-text-color: var(--md-on-primary);
+    --focus-outline-color: var(--md-primary);
+    --toolbar-field-focus-border-color: var(--md-primary);
+    --chrome-content-separator-color: transparent;
+    --sidebar-background: var(--md-surface-container);
+    --sidebar-border: var(--md-surface-container);
+    --lwt-tabs-border-color: transparent;
+
+    /* Boutons : tonal par défaut, plein pour l'action principale */
+    --button-border-radius: 20px;
+    --button-background-color: var(--md-secondary-container);
+    --button-text-color: var(--md-on-secondary-container);
+    --button-border-color: transparent;
+    --button-hover-text-color: var(--md-on-secondary-container);
+    --button-hover-background-color: color-mix(in srgb, var(--md-secondary-container) 92%, var(--md-on-secondary-container));
+    --button-active-background-color: color-mix(in srgb, var(--md-secondary-container) 88%, var(--md-on-secondary-container));
+    --button-pressed-shadow: none;
+    --button-primary-background-color: var(--md-primary);
+    --button-primary-text-color: var(--md-on-primary);
+    --button-primary-border-color: transparent;
+    --button-primary-hover-background-color: var(--color-primary-hover);
+    --button-primary-active-background-color: var(--color-primary-pressed);
+    --button-primary-shadow: none;
+    --button-primary-hover-shadow: var(--md-elevation-1);
+    --button-destructive-background-color: var(--md-error);
+    --button-destructive-text-color: var(--md-on-error);
+    --button-destructive-border-color: transparent;
+    --button-destructive-hover-background-color: color-mix(in srgb, var(--md-error) 92%, var(--md-on-error));
+    --button-destructive-active-background-color: color-mix(in srgb, var(--md-error) 88%, var(--md-on-error));
+    --button-link-text-color: var(--md-primary);
+    --button-link-active-text-color: var(--md-primary);
+
+    /* Couches d'état des boutons d'outils */
+    --toolbar-button-hover-background-color: var(--md-hover);
+    --toolbar-button-hover-border-color: transparent;
+    --toolbar-button-hover-checked-color: var(--md-pressed);
+    --toolbar-button-active-background-color: var(--md-pressed);
+    --toolbar-button-active-border-color: transparent;
+    --toolbarbutton-background-color-hover: var(--md-hover);
+    --toolbarbutton-hover-bordercolor: transparent;
+    --toolbarbutton-background-color-active: var(--md-pressed);
+    --toolbarbutton-active-bordercolor: transparent;
+    --toolbarbutton-active-boxshadow: none;
+    --toolbarbutton-checked-background: var(--md-secondary-container);
+    --toolbarbutton-header-bordercolor: var(--md-outline-variant);
+
+    /* Champs */
+    --field-background-color: transparent;
+    --field-text-color: var(--md-on-surface);
+    --field-border-color: var(--md-outline);
+    --field-border-hover-color: var(--md-on-surface);
+    --search-bar-color: var(--md-on-surface);
+    --search-bar-background: var(--md-surface-container-highest);
+    --search-bar-focus-background: var(--md-surface-container-highest);
+    --search-bar-border-color: transparent;
+    --search-field-placeholder: var(--md-on-surface-variant);
+
+    /* Dossiers et arborescences : indicateur actif « navigation drawer » */
+    --list-item-min-height: 32px;
+    --list-container-border: transparent;
+    --list-container-border-hover: transparent;
+    --list-container-border-selected: transparent;
+    --list-container-border-selected-current: transparent;
+    --list-container-border-selected-focused: transparent;
+    --list-container-border-selected-current-focused: transparent;
+    --list-container-background-hover: var(--md-hover);
+    --list-container-background-selected: var(--md-secondary-container);
+    --list-container-background-selected-current: var(--md-secondary-container);
+    --list-container-background-selected-focused: var(--md-secondary-container);
+    --list-container-background-selected-current-focused: var(--md-secondary-container);
+    --treeitem-background-selected: var(--md-secondary-container);
+    --treeitem-background-active: var(--md-secondary-container);
+    --treeitem-text-active: var(--md-on-secondary-container);
+    --treeitem-background-hover: var(--md-hover);
+    --folderpane-unread-count-background: var(--md-secondary);
+    --folderpane-unread-count-text: var(--md-on-secondary);
+    --folderpane-unread-new-count-background: var(--md-primary);
+    --folderpane-total-count-background: transparent;
+    --folderpane-total-count-text: var(--md-on-surface-variant);
+    --new-folder-color: var(--md-primary);
+
+    /* Icônes de dossiers monochromes ; l'erreur garde sa couleur et les
+     * couleurs choisies par l'utilisateur restent prioritaires. */
+    --folder-color-inbox: var(--md-primary);
+    --folder-color-draft: var(--md-on-surface-variant);
+    --folder-color-sent: var(--md-on-surface-variant);
+    --folder-color-archive: var(--md-on-surface-variant);
+    --folder-color-spam: var(--md-on-surface-variant);
+    --folder-color-trash: var(--md-on-surface-variant);
+    --folder-color-template: var(--md-on-surface-variant);
+    --folder-color-newsletter: var(--md-on-surface-variant);
+    --folder-color-rss: var(--md-on-surface-variant);
+    --folder-color-outbox: var(--md-on-surface-variant);
+    --folder-color-folder: var(--md-on-surface-variant);
+    --folder-color-folder-filter: var(--md-on-surface-variant);
+    --folder-color-folder-rss: var(--md-on-surface-variant);
+    --folder-color-warning: var(--md-error);
+
+    /* Liste des messages, vue tableau */
+    --thread-pane-unread-fill: var(--md-primary);
+    --thread-pane-unread-stroke: var(--md-primary);
+    --tree-pane-background: var(--md-surface);
+    --tree-view-bg: var(--md-surface);
+    --tree-view-color: var(--md-on-surface);
+    --unread-color: var(--md-on-surface);
+    --unread-indicator-fill: var(--md-primary);
+    --unread-indicator-stroke: var(--md-primary);
+    --listbox-hover: var(--md-hover);
+    --listbox-selected-bg: var(--md-surface-container-highest);
+    --listbox-focused-selected-bg: var(--md-secondary-container);
+    --listbox-selected-color: var(--md-on-secondary-container);
+    --listbox-focused-selected-color: var(--md-on-secondary-container);
+
+    /* Liste des messages, vue cartes. La hauteur des cartes est calculée en
+     * JavaScript : ne pas toucher aux marges verticales. */
+    --tree-card-background: var(--md-surface-container-low);
+    --tree-card-border: transparent;
+    --tree-card-border-hover: transparent;
+    --tree-card-border-focus: transparent;
+    --tree-card-border-selected: transparent;
+    --tree-card-border-selected-unfocused: transparent;
+    --tree-card-background-current: color-mix(in srgb, var(--md-surface-container-low) 92%, var(--md-on-surface));
+    --tree-card-background-selected: var(--md-secondary-container);
+    --tree-card-background-selected-current: var(--md-secondary-container);
+    --tree-card-background-current-unfocused: var(--md-surface-container-low);
+    --tree-card-background-selected-unfocused: var(--md-surface-container-highest);
+    --tree-card-background-selected-current-unfocused: var(--md-surface-container-highest);
+    --tree-card-background-selected-current-unfocused-hover: var(--md-surface-container-highest);
+    --new-subject-color: var(--md-primary);
+    --new-color: var(--md-primary);
+    --thread-line-color: var(--md-outline);
+
+    /* Barre des espaces */
+    --spaces-bg-color: var(--md-surface-container);
+    --spaces-bg-image: none;
+    --spaces-button-text-color: var(--md-on-surface-variant);
+    --spaces-button-active-bg-color: var(--md-secondary-container);
+    --spaces-button-active-text-color: var(--md-on-secondary-container);
+    --spaces-button-badge-bg-color: var(--md-error);
+    --spaces-button-badge-text-color: var(--md-on-error);
+    --toolbar-button-badge-bg-color: var(--md-error);
+    --toolbar-button-badge-text-color: var(--md-on-error);
+
+    /* Onglets */
+    --tabs-toolbar-background-color: transparent;
+    --tabs-toolbar-box-shadow: none;
+
+    /* Agenda */
+    --calendar-view-toggle-background: var(--md-surface-container-high);
+    --calendar-view-toggle-selected-background: var(--md-secondary-container);
+    --calendar-view-toggle-selected-hover-background: var(--md-secondary-container);
+    --calendar-view-toggle-shadow-color: transparent;
+    --viewWeekendBackground: var(--md-surface-container-low);
+    --viewOffTimeBackground: var(--md-surface-container-low);
+    --viewTodayWeekendBackground: var(--viewTodayBackground);
+    --viewMonthWeekLabelBackground: var(--md-secondary-container);
+    --viewDayLabelSelectedBackground: var(--md-primary);
+    --viewDragboxBackground: var(--md-primary);
+    --viewDropshadowBackground: var(--md-primary);
+  }
+
+  /* La densité « compacte » garde ses dimensions d'origine. */
+  :root:root:root:not([uidensity="compact"]) {
+    --spaces-padding: 8px;
+    --spaces-button-padding: 14px;
+    --spaces-gap: 12px;
+    --spaces-container-gap: 12px;
+  }
+
+  :root:root:root[uidensity="compact"] {
+    --list-item-min-height: 24px;
+  }
+
+  /* ------------------------------------------------- Barre d'outils, recherche */
+
+  unified-toolbar {
+    border-block-end-color: transparent !important;
+  }
+
+  search-bar {
+    --button-border-radius: var(--md-shape-full);
+    --search-padding: 14px;
+
+    & > [slot="placeholder"] {
+      padding-inline-start: 7px;
+    }
+  }
+
+  .button.check-button[aria-pressed="true"],
+  .unified-toolbar-button[aria-pressed="true"] {
+    background-color: var(--md-secondary-container) !important;
+    color: var(--md-on-secondary-container) !important;
+  }
+
+  /* -------------------------------------------- Barre des espaces : nav rail */
+
+  .spaces-toolbar:not([hidden]) {
+    border-inline-end-color: transparent !important;
+  }
+
+  .spaces-toolbar-button {
+    border-radius: var(--md-shape-full) !important;
+
+    :root:not([uidensity="compact"]) & {
+      padding-block: 6px !important;
+    }
+  }
+
+  /* ----------------------------------------------------------------- Onglets */
+
+  #tabs-toolbar {
+    background-image: none !important;
+    padding-block: 4px !important;
+  }
+
+  .tabmail-tab {
+    border-radius: var(--md-shape-full) !important;
+    box-shadow: none !important;
+    margin-inline-end: 4px !important;
+
+    & .tab-line {
+      visibility: hidden;
+    }
+
+    & .tab-background {
+      border-radius: var(--md-shape-full);
+    }
+
+    & .tab-background[selected] {
+      background: var(--md-secondary-container) !important;
+    }
+
+    &:hover .tab-background:not([selected]) {
+      background-color: var(--md-hover) !important;
+    }
+  }
+
+  /* ----------------------------------- Volets : surfaces arrondies et espacées */
+
+  body:is(.layout-classic, .layout-vertical, .layout-wide, .account-central) {
+    background-color: var(--md-surface-container);
+    padding-block-end: var(--md-gap);
+    padding-inline-end: var(--md-gap);
+    box-sizing: border-box;
+
+    & > :is(#threadPane, #messagePane, #accountCentralBrowser) {
+      border-radius: var(--md-shape-l);
+      background-color: var(--md-surface);
+    }
+
+    & > hr[is="pane-splitter"]:not(.splitter-collapsed) {
+      --splitter-content-size: var(--md-gap);
+      --splitter-occupy-size: var(--md-gap);
+      border-color: transparent;
+    }
+  }
+
+  .list-header-bar {
+    background-color: var(--md-surface) !important;
+    color: var(--md-on-surface) !important;
+    border-block-end-color: transparent !important;
+    padding-inline: 12px 8px !important;
+  }
+
+  .list-header-title {
+    font-weight: 500 !important;
+  }
+
+  #quick-filter-bar {
+    background-color: var(--md-surface) !important;
+    border-block-end-color: transparent !important;
+  }
+
+  /* ----------------------------------------------------------------- Dossiers */
+
+  /* « Nouveau message » : FAB étendu */
+  #folderPaneWriteMessage {
+    background-color: var(--md-primary-container) !important;
+    color: var(--md-on-primary-container) !important;
+    border-color: transparent !important;
+    border-radius: var(--md-shape-l) !important;
+    box-shadow: var(--md-elevation-1) !important;
+    font-weight: 500 !important;
+
+    :root:not([uidensity="compact"]) & {
+      min-block-size: 48px;
+      flex-shrink: 0;
+      background-position-x: 16px;
+      padding-inline: 40px 16px;
+
+      &:dir(rtl) {
+        background-position-x: right 16px;
+      }
+    }
+
+    &:enabled:hover {
+      background-color: color-mix(in srgb, var(--md-primary-container) 92%, var(--md-on-primary-container)) !important;
+      box-shadow: var(--md-elevation-2) !important;
+    }
+  }
+
+  :is(ul, ol)[role="tree"] .container {
+    border-radius: var(--md-shape-full);
+    margin-inline: 8px;
+
+    li.selected > & {
+      color: var(--md-on-secondary-container);
+    }
+  }
+
+  /* L'indicateur actif garde sa couleur au survol. */
+  :is(ul, ol)[role="tree"] li.selected > .container:hover {
+    background-color: var(--md-secondary-container) !important;
+  }
+
+  #folderTree > li:not(:first-of-type) > .mode-container {
+    border-block-start-color: var(--md-outline-variant);
+  }
+
+  /* ----------------------------------------------------------------- Messages */
+
+  [is="tree-view-table-body"] > .card-layout > td > .card-container {
+    border-radius: var(--md-shape-m);
+  }
+
+  #threadTree .card-layout[data-properties~="unread"] .card-container {
+    box-shadow: none !important;
+  }
+
+  /* Les non lus se distinguent par la graisse, la pastille et une surface
+   * plus marquée que celle des messages lus. */
+  #threadTree .card-layout[data-properties~="unread"]:not(.selected, :hover, :focus, :focus-within) {
+    --tree-card-background: var(--md-surface-container-high) !important;
+  }
+
+  /* L'ESR 153 code la pastille en vert ; l'étoile « nouveau » reste jaune. */
+  #threadTree .card-layout[data-properties~="unread"]:not([data-properties~="new"]) {
+    --read-status-fill: var(--md-primary) !important;
+    --read-status-stroke: var(--md-primary) !important;
+  }
+
+  #threadTree .card-layout.selected {
+    color: var(--md-on-secondary-container);
+  }
+
+  th[is="tree-view-table-header-cell"] {
+    background-color: var(--md-surface) !important;
+  }
+
+  /* L'ESR 153 peint l'en-tête avec la couleur de la barre d'outils. */
+  #messagepanebox {
+    --toolbar-background-color: var(--md-surface);
+  }
+
+  /* Boutons d'en-tête de message : boutons contour */
+  .message-header-view-button {
+    --button-border-radius: var(--md-shape-full);
+  }
+
+  #attachmentName,
+  .tag {
+    border-radius: var(--md-shape-s) !important;
+  }
+
+  /* ----------------------------------------------------------- Menus, panneaux */
+
+  :is(menupopup, panel):not(.autoscroller) {
+    --panel-background-color: var(--md-surface-container) !important;
+    --panel-text-color: var(--md-on-surface) !important;
+    --panel-border-color: transparent !important;
+    --panel-border-radius: var(--md-shape-s) !important;
+    --panel-background-color-dimmed: color-mix(in srgb, var(--md-on-surface) 8%, transparent) !important;
+    --panel-background-color-dimmed-further: color-mix(in srgb, var(--md-on-surface) 12%, transparent) !important;
+  }
+
+  :root:not([uidensity="compact"]) menupopup {
+    --menu-item-padding: 7px;
+  }
+
+  menupopup > :is(menu, menuitem) {
+    border-radius: var(--md-shape-xs) !important;
+  }
+
+  /* ------------------------------------------------------- Champs et dialogues */
+
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+  textarea {
+    border-radius: var(--md-shape-xs) !important;
+  }
+
+  :root[lwtheme] dialog {
+    background-color: var(--md-surface-container-high) !important;
+    color: var(--md-on-surface) !important;
+    --field-background-color: transparent;
+    --field-text-color: var(--md-on-surface);
+    --field-border-color: var(--md-outline);
+    --field-border-hover-color: var(--md-on-surface);
+  }
+
+  dialog.modal-dialog {
+    border-radius: var(--md-shape-xl) !important;
+  }
+
+  /* ------------------------------------------------- Agenda, carnet d'adresses */
+
+  :root:root:root calendar-minimonth {
+    --mmMainBackground: transparent;
+    --mmMainBorderColor: transparent;
+    --mmBoxBackground: transparent;
+    --mmBoxBorderColor: transparent;
+    --mmBoxItemColor: var(--md-on-surface-variant);
+    --mmDayColor: var(--md-on-surface);
+    --mmDayOtherColor: var(--md-outline);
+    --mmDayWeekColor: var(--md-on-surface-variant);
+    --mmDayBorderRadius: var(--md-shape-full);
+    --mmDayTodayColor: var(--md-primary);
+    --mmDayTodayBackground: transparent;
+    --mmDayTodayBorderColor: var(--md-primary);
+    --mmDaySelectedColor: var(--md-on-primary);
+    --mmDaySelectedBackground: var(--md-primary);
+    --mmDaySelectedBorderColor: transparent;
+    --mmDaySelectedTodayBackground: var(--md-primary);
+    --mmDaySelectedTodayBorderColor: transparent;
+  }
+
+  #calendar-list > li {
+    border-radius: var(--md-shape-full);
+  }
+
+  /* Carnet d'adresses : l'invite de recherche y est dans le shadow DOM, à
+   * retrait fixe ; un arrondi modéré évite qu'elle touche le bord. */
+  #searchInput {
+    --button-border-radius: var(--md-shape-s);
+    --search-padding: 1ch;
+    --search-outline-offset: -2px;
+    block-size: 32px;
+  }
+
+  /* --------------------------------------------------------------- Rédaction */
+
+  :is(#MsgHeadersToolbar, #FormatToolbox) {
+    background-color: var(--md-surface) !important;
+  }
+
+  .address-container {
+    border-radius: var(--md-shape-xs) !important;
+  }
+
+  .address-pill {
+    border-radius: var(--md-shape-s) !important;
+  }
+
+  #button-send:not([disabled]) {
+    background-color: var(--md-primary) !important;
+    color: var(--md-on-primary) !important;
+    fill: color-mix(in srgb, var(--md-on-primary) 20%, transparent) !important;
+    stroke: var(--md-on-primary) !important;
+    padding-inline: 16px !important;
+
+    &:hover {
+      background-color: var(--color-primary-hover) !important;
+      box-shadow: var(--md-elevation-1) !important;
+    }
+  }
+}
