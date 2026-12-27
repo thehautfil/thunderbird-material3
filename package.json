@@ -2,8 +2,9 @@
   "name": "thunderbird-material3",
   "version": "1.1.0",
   "private": true,
+  "license": "MPL-2.0",
   "type": "module",
-  "description": "Thème Material Design 3 pour Thunderbird",
+  "description": "Material Design 3 theme for Thunderbird",
   "scripts": {
     "build": "node build.mjs"
   },

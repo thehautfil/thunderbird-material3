@@ -2,6 +2,13 @@
 
 A light and dark Material Design 3 theme for Thunderbird 153 (ESR) and later.
 
+![Calendar, blue variant in dark mode](screenshots/blue-dark-calendar.png)
+
+| | |
+| --- | --- |
+| ![Mail, purple variant in light mode](screenshots/purple-light-mail.png) | ![Mail, green variant in dark mode](screenshots/green-dark-mail.png) |
+| ![Calendar, coral variant in light mode](screenshots/coral-light-calendar.png) | ![Mail, blue variant in dark mode](screenshots/blue-dark-mail.png) |
+
 ## Features
 
 - Four ready-made colors: blue, green, purple and coral.
@@ -23,10 +30,10 @@ up, restart Thunderbird.
 
 | File | Color |
 | --- | --- |
-| `material3-bleu.xpi` | Blue |
-| `material3-vert.xpi` | Green |
-| `material3-violet.xpi` | Purple |
-| `material3-corail.xpi` | Coral |
+| `material3-blue.xpi` | Blue |
+| `material3-green.xpi` | Green |
+| `material3-purple.xpi` | Purple |
+| `material3-coral.xpi` | Coral |
 
 ## Change the color
 
@@ -45,6 +52,13 @@ toolbar icons are in `src/icons/`.
   styles. A major update can break parts of it.
 - The theme does not apply in high contrast mode.
 - Message content and the Settings tab keep their original look.
+
+## License
+
+© 2026 thehautfil. The theme's code is released under the
+[Mozilla Public License 2.0](LICENSE): you can use it anywhere, and if you
+distribute modified versions of these files, you share those changes under the
+same license. The bundled font and icons keep their own licenses, listed below.
 
 ## Credits
 

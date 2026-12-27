@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 // Génère le thème : une couleur source -> palette MD3 clair/sombre -> dist/*.xpi
 //   node build.mjs                        les 4 variantes ci-dessous
 //   node build.mjs "#00658E" Ocean        une variante à votre couleur
@@ -13,10 +17,10 @@ import {
 const VERSION = JSON.parse(readFileSync("package.json")).version;
 
 const PRESETS = [
-  ["#6750A4", "Violet"],
-  ["#0B57D0", "Bleu"],
-  ["#386A20", "Vert"],
-  ["#9C4146", "Corail"],
+  ["#6750A4", "Purple"],
+  ["#0B57D0", "Blue"],
+  ["#386A20", "Green"],
+  ["#9C4146", "Coral"],
 ];
 
 const ROLES = [
@@ -85,7 +89,7 @@ function build(seed, name) {
     manifest_version: 3,
     name: `Material 3 – ${name}`,
     version: VERSION,
-    description: "Thème Material Design 3, clair et sombre.",
+    description: "Material Design 3 theme, light and dark.",
     browser_specific_settings: {
       gecko: { id: `material3-${slug}@theme.local`, strict_min_version: "153.0" },
     },
@@ -104,6 +108,7 @@ function build(seed, name) {
     "manifest.json": strToU8(JSON.stringify(manifest, null, 2)),
     "theme.css": strToU8(css),
     "icon.svg": strToU8(icon),
+    "LICENSE": new Uint8Array(readFileSync("LICENSE")),
   };
   for (const f of ["figtree-latin.woff2", "figtree-latin-ext.woff2", "LICENSE.txt"]) {
     files[`fonts/${f}`] = new Uint8Array(readFileSync(`src/fonts/${f}`));
@@ -116,9 +121,9 @@ function build(seed, name) {
   console.log(`${out}  (${seed})`);
 }
 
-const [seed, name = "Perso"] = process.argv.slice(2);
+const [seed, name = "Custom"] = process.argv.slice(2);
 if (seed && !/^#[0-9a-f]{6}$/i.test(seed)) {
-  console.error('Couleur attendue au format "#RRGGBB".');
+  console.error('Expected a color in "#RRGGBB" format.');
   process.exit(1);
 }
 if (!seed) rmSync("dist", { recursive: true, force: true });
