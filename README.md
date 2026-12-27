@@ -20,7 +20,8 @@ A light and dark Material Design 3 theme for Thunderbird 153 (ESR) and later.
 
 ## Install
 
-1. Download one of the `.xpi` files from [`dist/`](dist/).
+1. Download one of the `.xpi` files from the
+   [latest release](https://github.com/thehautfil/thunderbird-material3/releases/latest).
 2. In Thunderbird, open ☰ → Add-ons and Themes.
 3. Click the gear icon → Install Add-on From File, then pick the `.xpi`.
 4. In the Themes section, enable "Material 3 – …".
