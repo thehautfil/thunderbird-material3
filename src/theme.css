@@ -503,6 +503,69 @@
     border-radius: var(--md-shape-full);
   }
 
+  /* Bandeau de navigation : surface arrondie, détachée du fond */
+  #calendarContent {
+    background-color: var(--md-surface-container) !important;
+  }
+
+  #calendarViewHeader {
+    margin: 0 var(--md-gap) var(--md-gap);
+    border-radius: var(--md-shape-l);
+  }
+
+  /* Vues Mois et Multisemaine : cases arrondies et espacées, sans quadrillage */
+  :is(calendar-month-view, calendar-multiweek-view) {
+    padding: 0 var(--md-gap) var(--md-gap) !important;
+  }
+
+  .monthtable {
+    --viewDayBoxSelectedBackground: color-mix(in srgb, var(--md-primary) 14%, var(--md-surface));
+    --viewDayBoxOtherSelectedBackground: var(--viewDayBoxSelectedBackground);
+    --viewMonthWeekLabelBackground: transparent;
+    gap: 4px;
+    border: none !important;
+
+    :root[uidensity="compact"] & {
+      gap: 2px;
+    }
+
+    & :is(td, th) > * {
+      border-color: transparent !important;
+    }
+
+    & td > calendar-month-day-box {
+      border-radius: var(--md-shape-m);
+    }
+
+    & td > calendar-month-day-box[selected] {
+      border-color: var(--md-primary) !important;
+    }
+
+    & .calendar-month-day-box-dates {
+      padding: 4px 6px;
+    }
+
+    & .calendar-month-day-box-list-item {
+      margin: 2px 4px;
+    }
+
+    & .calendar-color-box {
+      border-radius: 6px;
+    }
+
+    & calendar-day-label {
+      background-color: transparent;
+    }
+
+    & calendar-day-label:not([relation="today"]) {
+      color: var(--md-on-surface-variant);
+    }
+
+    & .calendar-day-label-name {
+      font-weight: 500;
+    }
+  }
+
   /* Carnet d'adresses : l'invite de recherche y est dans le shadow DOM, à
    * retrait fixe ; un arrondi modéré évite qu'elle touche le bord. */
   #searchInput {
