@@ -1,7 +1,7 @@
 // Génère le thème : une couleur source -> palette MD3 clair/sombre -> dist/*.xpi
 //   node build.mjs                        les 4 variantes ci-dessous
 //   node build.mjs "#00658E" Ocean        une variante à votre couleur
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { zipSync, strToU8 } from "fflate";
 import {
   argbFromHex,
@@ -105,8 +105,11 @@ function build(seed, name) {
     "theme.css": strToU8(css),
     "icon.svg": strToU8(icon),
   };
-  for (const f of ["roboto-flex-latin.woff2", "roboto-flex-latin-ext.woff2", "LICENSE.txt"]) {
+  for (const f of ["figtree-latin.woff2", "figtree-latin-ext.woff2", "LICENSE.txt"]) {
     files[`fonts/${f}`] = new Uint8Array(readFileSync(`src/fonts/${f}`));
+  }
+  for (const f of readdirSync("src/icons")) {
+    files[`icons/${f}`] = new Uint8Array(readFileSync(`src/icons/${f}`));
   }
   const out = `dist/material3-${slug}.xpi`;
   writeFileSync(out, zipSync(files));

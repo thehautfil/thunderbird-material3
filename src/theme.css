@@ -8,17 +8,17 @@
  */
 
 @font-face {
-  font-family: "MD Roboto Flex";
-  font-weight: 100 1000;
-  src: url("fonts/roboto-flex-latin-ext.woff2") format("woff2");
-  unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BD;
+  font-family: "MD Figtree";
+  font-weight: 300 900;
+  src: url("fonts/figtree-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: "MD Roboto Flex";
-  font-weight: 100 1000;
-  src: url("fonts/roboto-flex-latin.woff2") format("woff2");
-  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-family: "MD Figtree";
+  font-weight: 300 900;
+  src: url("fonts/figtree-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @media not (prefers-contrast) {
@@ -38,7 +38,7 @@
     --md-elevation-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
     --md-elevation-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
 
-    font-family: "MD Roboto Flex", Roboto, system-ui, sans-serif;
+    font-family: "MD Figtree", system-ui, sans-serif;
     --transition-timing: var(--md-easing);
 
     /* Surfaces et textes */
@@ -538,4 +538,18 @@
       box-shadow: var(--md-elevation-1) !important;
     }
   }
+
+  /* Icônes de la barre latérale */
+  :is(#mailButton, #addressBookButton, #calendarButton, #tasksButton, #chatButton, #settingsButton, #collapseButton) > img {
+    object-position: -100px 0;
+    background-color: currentColor;
+    mask: var(--md-icon) center / contain no-repeat;
+  }
+  #mailButton { --md-icon: url("icons/mail.svg"); }
+  #addressBookButton { --md-icon: url("icons/contacts.svg"); }
+  #calendarButton { --md-icon: url("icons/calendar.svg"); }
+  #tasksButton { --md-icon: url("icons/tasks.svg"); }
+  #chatButton { --md-icon: url("icons/chat.svg"); }
+  #settingsButton { --md-icon: url("icons/settings.svg"); }
+  #collapseButton { --md-icon: url("icons/collapse.svg"); }
 }

@@ -27,4 +27,4 @@ Les formes, espacements et composants se règlent dans `src/theme.css`.
 - Le thème ne s'applique pas en mode contraste renforcé.
 - Le contenu des messages et l'onglet Paramètres gardent leur style d'origine.
 
-Police : Roboto Flex, licence SIL OFL 1.1 (`src/fonts/LICENSE.txt`).
+Police : Figtree, licence SIL OFL 1.1 (`src/fonts/LICENSE.txt`).
