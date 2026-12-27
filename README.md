@@ -1,30 +1,54 @@
-# Material 3 pour Thunderbird
+# Material 3 for Thunderbird
 
-Thème clair et sombre pour Thunderbird 153 (ESR) et versions suivantes.
+A light and dark Material Design 3 theme for Thunderbird 153 (ESR) and later.
 
-## Installer
+## Features
 
-1. Dans Thunderbird : menu ☰ → Modules complémentaires et thèmes.
-2. Roue dentée → Installer un module depuis un fichier, puis choisir un `.xpi` de `dist/`.
-3. Dans la section Thèmes, activer « Material 3 – … ».
+- Four ready-made colors: blue, green, purple and coral.
+- Your own color: one source color generates the whole light and dark palette.
+- Rounded, spaced surfaces for folders, messages, tabs, menus and dialogs.
+- Month and multiweek calendar views with rounded day cells instead of a grid.
+- Filled Material Symbols icons in the spaces toolbar.
+- Figtree as the interface font.
 
-Le mode clair ou sombre suit celui du système.
+## Install
 
-## Changer la couleur
+1. Download one of the `.xpi` files from [`dist/`](dist/).
+2. In Thunderbird, open ☰ → Add-ons and Themes.
+3. Click the gear icon → Install Add-on From File, then pick the `.xpi`.
+4. In the Themes section, enable "Material 3 – …".
 
-Il faut Node.js. Une seule couleur source suffit, la palette complète en découle :
+The theme follows your system's light or dark mode. If an update does not show
+up, restart Thunderbird.
+
+| File | Color |
+| --- | --- |
+| `material3-bleu.xpi` | Blue |
+| `material3-vert.xpi` | Green |
+| `material3-violet.xpi` | Purple |
+| `material3-corail.xpi` | Coral |
+
+## Change the color
+
+You need Node.js. Pick any source color:
 
     npm install
-    node build.mjs "#00658E" Ocean     # crée dist/material3-ocean.xpi
-    node build.mjs                     # recrée les 4 variantes (vide dist/ avant)
+    node build.mjs "#00658E" Ocean     # creates dist/material3-ocean.xpi
+    node build.mjs                     # rebuilds the 4 variants (empties dist/ first)
 
-Les formes, espacements et composants se règlent dans `src/theme.css`.
+Shapes, spacing and components are set in `src/theme.css`, and the spaces
+toolbar icons are in `src/icons/`.
 
-## À savoir
+## Good to know
 
-- Le thème repose sur `theme_experiment`, qui cible les styles internes de
-  Thunderbird. Une mise à jour majeure peut en décaler une partie.
-- Le thème ne s'applique pas en mode contraste renforcé.
-- Le contenu des messages et l'onglet Paramètres gardent leur style d'origine.
+- The theme relies on `theme_experiment`, which targets Thunderbird's internal
+  styles. A major update can break parts of it.
+- The theme does not apply in high contrast mode.
+- Message content and the Settings tab keep their original look.
 
-Police : Figtree, licence SIL OFL 1.1 (`src/fonts/LICENSE.txt`).
+## Credits
+
+- Font: [Figtree](https://github.com/erikdkennedy/figtree), SIL OFL 1.1
+  (`src/fonts/LICENSE.txt`).
+- Icons: [Material Symbols](https://github.com/google/material-design-icons) by
+  Google, Apache 2.0 (`src/icons/LICENSE.txt`).
