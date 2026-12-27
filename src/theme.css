@@ -499,6 +499,28 @@
     --mmDaySelectedTodayBorderColor: transparent;
   }
 
+  /* Mini-calendrier : le point « occupé » (4 px + 2 px de marge) sort du flux et
+   * sa place est répartie autour du chiffre, qui reste centré. */
+  calendar-minimonth :is(.minimonth-day, .minimonth-week) {
+    padding-block: calc(var(--mmDayPadding) + 3px);
+    vertical-align: middle;
+  }
+
+  calendar-minimonth .minimonth-day {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 3px;
+      margin-block: 0;
+    }
+
+    &[selected] {
+      --mmDayBusyColor: var(--md-on-primary);
+    }
+  }
+
   #calendar-list > li {
     border-radius: var(--md-shape-full);
   }
@@ -615,4 +637,29 @@
   #chatButton { --md-icon: url("icons/chat.svg"); }
   #settingsButton { --md-icon: url("icons/settings.svg"); }
   #collapseButton { --md-icon: url("icons/collapse.svg"); }
+
+  /* Boutons « Aujourd'hui » et « Ajouter un agenda ». Le masque est sur ::before
+   * pour laisser visible le fond au survol. */
+  :is(#todayViewButton, .minimonth-nav-btn.today-button, #newCalendarSidebarButton) {
+    position: relative;
+    background-image: none !important;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--md-on-surface);
+      mask: url("icons/today.svg") center / 20px no-repeat;
+    }
+  }
+  #todayViewButton::before {
+    background-color: var(--md-on-secondary-container);
+  }
+  /* Bouton avec texte : l'icône reste à la place prévue par Thunderbird. */
+  #newCalendarSidebarButton::before {
+    inset-inline: calc(var(--button-padding) + var(--icon-size) / 2 - 10px) auto;
+    inline-size: 20px;
+    background-color: currentColor;
+    mask-image: url("icons/calendar.svg");
+  }
 }
