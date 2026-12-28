@@ -374,22 +374,38 @@
     font-weight: 500 !important;
 
     :root:not([uidensity="compact"]) & {
-      min-block-size: 48px;
+      /* Le « + » et le texte tiennent sur une ligne de 48 px. Sans la place pour les
+       * deux, le texte passe à la ligne et le « + » sort du cadre, qui le masque. */
+      display: flex;
+      flex-wrap: wrap;
+      place-content: flex-end center;
+      column-gap: 8px;
+      box-sizing: border-box;
+      block-size: 48px;
       min-inline-size: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      padding: 0 12px;
+      line-height: 46px;
       white-space: nowrap;
-      background-position-x: 16px;
-      padding-inline: 40px 16px;
+      overflow: hidden;
+      background-image: none;
 
-      &:dir(rtl) {
-        background-position-x: right 16px;
+      &::before {
+        content: "";
+        flex: none;
+        inline-size: 16px;
+        block-size: 46px;
+        background: var(--folder-pane-icon-new) center / 16px no-repeat;
       }
 
-      /* Sans la place pour le « + », on garde le texte entier. */
-      @container md-folders (max-width: 243px) {
-        background-image: none;
+      /* Volet très étroit : texte seul, terminé par « … ». */
+      @container md-folders (max-width: 200px) {
+        display: block;
         padding-inline: 12px;
+        text-overflow: ellipsis;
+
+        &::before {
+          content: none;
+        }
       }
     }
 
