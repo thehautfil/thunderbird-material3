@@ -14,8 +14,11 @@ A light and dark Material Design 3 theme for Thunderbird 153 (ESR) and later.
 - Four ready-made colors: blue, green, purple and coral.
 - Your own color: one source color generates the whole light and dark palette.
 - Rounded, spaced surfaces for folders, messages, tabs, menus and dialogs.
+- Matching windows for writing messages and for creating events and tasks.
+- Address book, tasks, chat, filters and folder properties in the same style.
 - Month and multiweek calendar views with rounded day cells instead of a grid.
-- Filled Material Symbols icons in the spaces toolbar.
+- Filled Material Symbols icons in the spaces toolbar, rounded outline icons
+  everywhere else. Custom folder colors are kept.
 - Figtree as the interface font.
 
 ## Install
@@ -45,14 +48,17 @@ You need Node.js. Pick any source color:
     node build.mjs                     # rebuilds the 4 variants (empties dist/ first)
 
 Shapes, spacing and components are set in `src/theme.css`, and the spaces
-toolbar icons are in `src/icons/`.
+toolbar icons are in `src/icons/`. The outline icons are in `src/outline/`, and
+`src/outline.json` maps each Thunderbird icon to a file and a size.
 
 ## Good to know
 
 - The theme relies on `theme_experiment`, which targets Thunderbird's internal
   styles. A major update can break parts of it.
 - The theme does not apply in high contrast mode.
-- Message content and the Settings tab keep their original look.
+- Message content, global search results, the Settings and Account Settings
+  tabs and the Add-ons page keep their original look: Thunderbird does not let
+  themes style them.
 
 ## License
 

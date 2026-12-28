@@ -353,6 +353,17 @@
 
   /* ----------------------------------------------------------------- Dossiers */
 
+  /* Volet étroit : c'est « Nouveau message » qui rétrécit, pas les icônes voisines. */
+  :is(#folderPaneGetMessages, #folderPaneMoreButton) {
+    flex-shrink: 0;
+  }
+  #folderPane {
+    container: md-folders / inline-size;
+  }
+  #folderPaneHeaderBar {
+    gap: 4px;
+  }
+
   /* « Nouveau message » : FAB étendu */
   #folderPaneWriteMessage {
     background-color: var(--md-primary-container) !important;
@@ -364,12 +375,21 @@
 
     :root:not([uidensity="compact"]) & {
       min-block-size: 48px;
-      flex-shrink: 0;
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       background-position-x: 16px;
       padding-inline: 40px 16px;
 
       &:dir(rtl) {
         background-position-x: right 16px;
+      }
+
+      /* Sans la place pour le « + », on garde le texte entier. */
+      @container md-folders (max-width: 243px) {
+        background-image: none;
+        padding-inline: 12px;
       }
     }
 
@@ -625,6 +645,670 @@
     &:hover {
       background-color: var(--color-primary-hover) !important;
       box-shadow: var(--md-elevation-1) !important;
+    }
+  }
+
+  /* ------------------------------------------ Éléments communs aux fenêtres */
+
+  /* Texte sélectionné : Thunderbird l'affiche en couleur vive sur blanc. */
+  :root:root:root :is(input, textarea)::selection {
+    background-color: var(--md-primary);
+    color: var(--md-on-primary);
+  }
+
+  /* Barres d'outils des fenêtres secondaires et de la messagerie */
+  .mail-toolbox,
+  :is(#calendar-event-window, #calendar-task-window) .statusbar,
+  #msgcomposeWindow .statusbar {
+    background: var(--md-surface-container) !important;
+    border-color: transparent !important;
+  }
+
+  :root:root[lwtheme] dialog,
+  :root:root:root:is(#calendar-event-dialog-inner, #calendar-task-dialog-inner) {
+    --tab-hover-background: var(--md-hover);
+    --tab-selected-background: var(--md-secondary-container);
+    --box-border-color: var(--md-outline-variant);
+  }
+
+  /* Onglets des fenêtres : pastilles */
+  :is(dialog, #event-grid-tabbox) tabs {
+    border-color: transparent !important;
+    gap: 4px;
+    margin-block-end: 6px;
+  }
+
+  :is(dialog, #event-grid-tabbox) tabs > tab {
+    border-radius: var(--md-shape-full);
+    border-color: transparent !important;
+    padding-inline: 14px;
+
+    &[visuallyselected] {
+      color: var(--md-on-secondary-container);
+    }
+  }
+
+  :is(dialog, #filterListDialog) :is(fieldset, groupbox, richlistbox, tree) {
+    border-color: var(--md-outline-variant) !important;
+    border-radius: var(--md-shape-m);
+  }
+
+  :is(dialog, #filterListDialog) :is(richlistbox, tree) {
+    background-color: var(--md-surface);
+    overflow: clip;
+  }
+
+  dialog input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+  dialog textarea {
+    border-radius: var(--md-shape-s) !important;
+  }
+
+  dialog splitter {
+    border-color: transparent !important;
+    background-color: transparent !important;
+  }
+
+  /* Le bouton natif ignore les arrondis : le contour entoure toute l'option. */
+  dialog radiogroup:focus-visible radio[focused] {
+    outline: 2px solid var(--md-primary);
+    border-radius: var(--md-shape-full);
+
+    & > .radio-check {
+      outline: none !important;
+    }
+  }
+
+  dialog legend {
+    background-color: var(--md-surface-container-high) !important;
+  }
+
+  /* --------------------------------------------- Rendez-vous et tâches */
+
+  :is(#calendar-event-window, #calendar-task-window) dialog {
+    background-color: var(--md-surface-container) !important;
+  }
+
+  :is(#calendar-event-window, #calendar-task-window) #button-saveandclose {
+    background-color: var(--md-primary) !important;
+    color: var(--md-on-primary) !important;
+    fill: color-mix(in srgb, var(--md-on-primary) 20%, transparent) !important;
+    stroke: var(--md-on-primary) !important;
+    padding-inline: 12px !important;
+    margin-inline: 8px 4px !important;
+
+    &:hover {
+      background-color: var(--color-primary-hover) !important;
+    }
+  }
+
+  :root:is(#calendar-event-dialog-inner, #calendar-task-dialog-inner) {
+    background: var(--md-surface-container) !important;
+
+    & #event-grid,
+    & #event-grid-tab-vbox {
+      background-color: var(--md-surface);
+      border-radius: var(--md-shape-l);
+      margin-inline: var(--md-gap);
+    }
+
+    & #event-grid {
+      inline-size: calc(100% - 2 * var(--md-gap));
+      padding: 8px 12px;
+      margin-block: 4px var(--md-gap);
+    }
+
+    & #event-grid-tab-vbox {
+      box-sizing: border-box;
+      padding: 4px 12px 8px;
+      margin-block-end: 4px;
+    }
+
+    /* La ligne « Statut » occupe déjà toute la largeur de la fenêtre. */
+    &#calendar-task-dialog-inner :is(#event-grid, #event-grid-tab-vbox) {
+      inline-size: calc(100% - 8px);
+      margin-inline: 4px;
+      padding-inline: 10px;
+    }
+
+    /* Les traits deviennent de simples espaces. */
+    & .separator td {
+      border-color: transparent !important;
+    }
+
+    & #event-grid input[type="number"],
+    & :is(#item-title, #item-location, #item-categories-textbox),
+    & #event-grid menulist {
+      min-block-size: 28px;
+      box-sizing: border-box;
+      background-color: var(--md-surface-container-high);
+      border-color: transparent;
+      border-radius: var(--md-shape-s) !important;
+    }
+
+    & :is(#item-title, #item-location) {
+      padding-inline: 10px;
+    }
+
+    & #event-grid menulist:not([disabled]):hover {
+      background-color: var(--md-surface-container-highest);
+    }
+
+    & :is(#item-title, #item-location):focus {
+      border-color: var(--md-primary);
+    }
+
+    /* Date et heure : le champ se fond dans le menu qui porte la flèche. */
+    & menulist[is="menulist-editable"]::part(text-input) {
+      background-color: transparent;
+      color: inherit;
+      border-color: transparent;
+      padding-inline-start: 8px;
+    }
+
+    & menulist[is="menulist-editable"]:focus-within {
+      border-color: var(--md-primary);
+    }
+
+    & #item-description {
+      background-color: var(--md-surface-container-high);
+      border-color: transparent;
+      border-radius: var(--md-shape-m);
+    }
+
+    /* Petite fenêtre : les options sous la description restent accessibles. */
+    & body {
+      overflow-y: auto;
+    }
+
+    & :is(#event-grid, #event-grid-tab-vbox) {
+      flex-shrink: 0;
+    }
+  }
+
+  #calendar-event-dialog-inner #FormatToolbox,
+  #calendar-task-dialog-inner #FormatToolbox {
+    background-color: transparent !important;
+  }
+
+  /* ------------------------------------------------ Fenêtre de rédaction */
+
+  #msgcomposeWindow {
+    & #composeContentBox {
+      background-color: var(--md-surface-container) !important;
+    }
+
+    & #MsgHeadersToolbar {
+      border-radius: var(--md-shape-l);
+      margin-inline: var(--md-gap);
+      padding: 6px 8px 8px !important;
+    }
+
+    & .address-container,
+    & #msgSubject {
+      background-color: var(--md-surface-container-high) !important;
+      border-radius: var(--md-shape-m) !important;
+    }
+
+    & #msgSubject {
+      padding-inline: 10px;
+    }
+
+    &:not([uidensity="compact"]) :is(#msgSubject, .address-container) {
+      min-block-size: 32px;
+    }
+
+    & .address-container {
+      padding-inline: 6px;
+      box-sizing: border-box;
+    }
+
+    & .address-container:focus-within {
+      border-color: var(--md-primary) !important;
+    }
+
+    & .address-pill:not(.invalid-address, .key-issue, .editing, [selected]) {
+      background-color: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+
+    & .address-pill {
+      border-radius: var(--md-shape-full) !important;
+    }
+
+    & .address-pill:not(.invalid-address, .key-issue, .editing) {
+      padding-inline: 8px;
+    }
+
+    & #FormatToolbox {
+      background-color: transparent !important;
+      margin-inline: var(--md-gap);
+      padding-block: 4px;
+    }
+
+    & #headersSplitter {
+      border-color: transparent;
+    }
+
+    & #messageArea {
+      margin: 0 var(--md-gap) 4px;
+      border-radius: var(--md-shape-l);
+      overflow: clip;
+    }
+
+    & .attachmentItem {
+      border-radius: var(--md-shape-s) !important;
+    }
+
+    & #attachmentArea {
+      margin-inline: var(--md-gap);
+      border-radius: var(--md-shape-l);
+      overflow: clip;
+    }
+  }
+
+  /* ------------------------------------------- Agenda : Journée et Semaine */
+
+  /* La position des événements est calculée en JavaScript : seuls les couleurs
+   * et les arrondis changent à l'intérieur de la grille. */
+  :is(calendar-day-view, calendar-week-view) {
+    margin: 0 var(--md-gap) var(--md-gap);
+
+    & .multiday-grid {
+      --viewBorderColor: color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+      --viewHighlightBorderColor: transparent;
+      --viewDayBoxSelectedBackground: color-mix(in srgb, var(--md-primary) 9%, var(--md-surface));
+      background-color: var(--md-surface);
+      border-radius: var(--md-shape-l);
+    }
+
+    & .calendar-color-box {
+      border-radius: var(--md-shape-s);
+    }
+
+    & .day-column-heading {
+      font-weight: 500;
+    }
+  }
+
+  /* Recherche d'événements au-dessus de l'agenda */
+  #bottom-events-box {
+    margin: 0 var(--md-gap);
+    background-color: var(--md-surface);
+    border-color: transparent !important;
+    border-radius: var(--md-shape-l);
+    overflow: clip;
+  }
+
+  #unifinder-search-results-tree,
+  #unifinder-search-results-tree-cols {
+    background-color: transparent !important;
+  }
+
+  #unifinder-searchBox {
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+
+  /* Panneau « Aujourd'hui » */
+  #today-pane-panel > vbox {
+    background: transparent !important;
+  }
+
+  #today-pane-panel .today-subpane {
+    border-color: transparent !important;
+  }
+
+  #agenda-container {
+    background-color: var(--md-surface);
+    border-radius: var(--md-shape-l);
+    margin: 4px var(--md-gap) var(--md-gap) 0;
+    overflow: clip;
+  }
+
+  #agenda {
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+
+  .agenda-date-header {
+    background-color: transparent !important;
+    color: var(--md-primary) !important;
+    padding-inline: 12px !important;
+  }
+
+  .agenda-listitem-details {
+    border-radius: var(--md-shape-s) !important;
+  }
+
+  /* ----------------------------------------------------------------- Tâches */
+
+  #task-addition-box {
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+
+  :is(.task-edit-field, #task-text-filter-field, #unifinder-search-field) {
+    border-radius: var(--md-shape-full) !important;
+    padding-inline-start: 12px;
+  }
+
+  #calendar-task-details-container {
+    background: var(--md-surface) !important;
+    border-color: transparent !important;
+    border-radius: var(--md-shape-l);
+    margin: 0 var(--md-gap) var(--md-gap) 0;
+    overflow: clip;
+  }
+
+  #calendar-task-details {
+    background-color: transparent !important;
+    padding-inline: 8px;
+  }
+
+  #calendar-task-details-description {
+    border-color: var(--md-outline-variant) !important;
+  }
+
+  #calendar-task-tree {
+    border-radius: var(--md-shape-l);
+    margin-inline-end: var(--md-gap) !important;
+    overflow: clip;
+  }
+
+  /* ------------------------------------------------------ Carnet d'adresses */
+
+  body:has(> #booksPane) {
+    background-color: var(--md-surface-container);
+  }
+
+  #cardsPane,
+  #detailsPane {
+    border-radius: var(--md-shape-l);
+    margin-block-end: var(--md-gap);
+  }
+
+  #cards {
+    border-color: transparent !important;
+  }
+
+  #detailsPane {
+    background-color: var(--md-surface);
+    margin-inline-end: var(--md-gap);
+  }
+
+  #sharedSplitter {
+    border-color: transparent !important;
+  }
+
+  .contact-photo {
+    --recipient-avatar-color: var(--md-on-secondary-container);
+  }
+
+  #detailsPane {
+    & section {
+      --background-color-box-info: var(--md-surface-container);
+    }
+
+    & a {
+      color: var(--md-primary);
+    }
+
+    & :is(input:not([type="checkbox"], [type="radio"]), textarea) {
+      background-color: var(--md-surface-container-high);
+      border-color: transparent;
+      border-radius: var(--md-shape-s) !important;
+
+      &:focus {
+        border-color: var(--md-primary);
+      }
+    }
+  }
+
+  /* ---------------------------------------------------------- Filtre rapide */
+
+  #quick-filter-bar {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  #qfb-sticky,
+  #qfd-dropdown {
+    align-self: center;
+  }
+
+  #qfb-sticky {
+    aspect-ratio: 1;
+  }
+
+  /* ------------------------------------------------ Recherche globale (Ctrl+K) */
+
+  /* La page de résultats est isolée des thèmes : seul son cadre est habillé. */
+  .contentTabToolbox {
+    background: transparent !important;
+    border-color: transparent !important;
+    padding-block: 2px 6px;
+
+    & input {
+      min-block-size: 30px;
+      padding-inline: 12px;
+      background-color: var(--md-surface-container-highest) !important;
+      border-color: transparent !important;
+      border-radius: var(--md-shape-full) !important;
+
+      &:focus {
+        border-color: var(--md-primary) !important;
+      }
+    }
+  }
+
+  .chromeTabInstance:has(> .contentTabToolbox) {
+    background-color: var(--md-surface-container);
+  }
+
+  .contentTabToolbox > * {
+    background: transparent !important;
+  }
+
+  .contentTabToolbox ~ iframe {
+    margin: 0 var(--md-gap) var(--md-gap) 0;
+    border-radius: var(--md-shape-l);
+  }
+
+  /* --------------------------------------- Recherche avancée (Ctrl+Maj+F) */
+
+  :is(#searchMailWindow, #searchAddressBookWindow) {
+    & #searchTermList,
+    & tree-view,
+    & tree {
+      background-color: var(--md-surface) !important;
+      border-color: transparent !important;
+      border-radius: var(--md-shape-l);
+      overflow: clip;
+    }
+
+    & tree-view {
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+
+    & #searchTermList {
+      padding: 4px;
+    }
+
+    & #searchTermList input {
+      min-block-size: 26px;
+      padding-inline: 10px;
+      background-color: var(--md-surface-container-high);
+      border-color: transparent;
+      border-radius: var(--md-shape-s) !important;
+
+      &:focus {
+        border-color: var(--md-primary);
+      }
+    }
+
+    & splitter {
+      background: transparent !important;
+      border-color: transparent !important;
+    }
+  }
+
+  /* ------------------------------------------------- Vue et liste des tâches */
+
+  /* Les lignes d'un arbre n'acceptent d'un thème que des couleurs, par variables.
+   * Sans elle, le texte sélectionné reste clair sur la couleur vive. */
+  :root:root[lwtheme] tree {
+    --sidebar-highlight-text-color: var(--md-on-primary);
+  }
+
+  #calendar-task-tree treecols {
+    margin-block: 4px;
+  }
+
+  #calendar-task-tree treecol {
+    color: var(--md-on-surface-variant);
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  #calendar-add-task-button {
+    background-color: var(--md-secondary-container) !important;
+    color: var(--md-on-secondary-container) !important;
+    padding-inline: 12px !important;
+  }
+
+  #calendar-task-details {
+    padding: 8px 16px 12px !important;
+
+    & #calendar-task-details-title {
+      font-size: 1.4em;
+      font-weight: 600;
+      padding-block-end: 6px;
+    }
+
+    & :is(th, td) {
+      padding-block: 3px;
+      vertical-align: baseline;
+    }
+  }
+
+  #calendar-task-details-description-wrapper {
+    padding: 0 12px 12px;
+  }
+
+  #calendar-task-details-description {
+    border: none !important;
+    border-radius: var(--md-shape-m);
+  }
+
+  /* ------------------------------------------- Participants, pièces jointes */
+
+  #event-grid-tabpanels :is(.item-attendees-list-container, #attachment-link) {
+    appearance: none;
+    background-color: var(--md-surface-container-high) !important;
+    border-color: transparent !important;
+    border-radius: var(--md-shape-m);
+    padding: 6px;
+  }
+
+  :root:has(#freebusy-grid) {
+    --md-cell-line: color-mix(in srgb, var(--md-outline-variant) 60%, transparent);
+    --md-busy: var(--md-primary);
+    --md-tentative: color-mix(in srgb, var(--md-primary) 45%, var(--md-surface));
+    --md-away: light-dark(#7d5bbe, #b497f0);
+    --md-unknown: var(--md-outline-variant);
+
+    & #attendee-list,
+    & #freebusy-grid,
+    & #day-header-outer {
+      background-color: var(--md-surface);
+      border-color: transparent;
+    }
+
+    & #attendee-list {
+      background-image: linear-gradient(to top, var(--md-cell-line) 1px, transparent 1px);
+      background-size: 100% 21px;
+      border-radius: var(--md-shape-m);
+    }
+
+    & #day-header-outer {
+      border-radius: var(--md-shape-m) var(--md-shape-m) 0 0;
+    }
+
+    & #freebusy-grid {
+      border-radius: 0 0 var(--md-shape-m) var(--md-shape-m);
+    }
+
+    & calendar-day {
+      border-color: var(--md-cell-line);
+    }
+
+    & #day-header-inner {
+      background-image: none;
+    }
+
+    /* Mêmes pas que les images d'origine : 60 ou 90 px par 21 px. */
+    & #freebusy-grid-inner {
+      background-image:
+        linear-gradient(to left, var(--md-cell-line) 1px, transparent 1px),
+        linear-gradient(to top, var(--md-cell-line) 1px, transparent 1px);
+      background-size: 60px 21px;
+
+      &.threeMinorColumns {
+        background-size: 90px 21px;
+      }
+    }
+
+    & :is(#event-bar-top, #event-bar-bottom) {
+      background-color: color-mix(in srgb, var(--md-primary) 22%, transparent);
+      border-color: var(--md-primary);
+    }
+
+    & #event-bar-top {
+      border-radius: var(--md-shape-s) var(--md-shape-s) 0 0;
+    }
+
+    & #event-bar-bottom {
+      border-radius: 0 0 var(--md-shape-s) var(--md-shape-s);
+    }
+
+    & .legend {
+      border: none;
+      border-radius: var(--md-shape-full);
+    }
+
+    & :is(.freebusy-row > .busy, .legend[status="BUSY"]) {
+      background-color: var(--md-busy);
+    }
+
+    & :is(.freebusy-row > .tentative, .legend[status="BUSY_TENTATIVE"]) {
+      background-color: var(--md-tentative);
+    }
+
+    & :is(.freebusy-row > .unavailable, .legend[status="BUSY_UNAVAILABLE"]) {
+      background-color: var(--md-away);
+    }
+
+    & :is(.freebusy-row > .unknown, .legend[status="UNKNOWN"]) {
+      background-color: var(--md-unknown);
+    }
+
+    & .freebusy-row > :is(.busy, .tentative, .unavailable, .unknown) {
+      border-radius: var(--md-shape-xs);
+    }
+
+    /* Date et heure, comme dans la fenêtre de rendez-vous */
+    & :is(.datepicker-menulist, .timepicker-menulist) {
+      min-block-size: 28px;
+      background-color: var(--md-surface-container-highest);
+      border-radius: var(--md-shape-s) !important;
+
+      &::part(text-input) {
+        background-color: transparent;
+        color: inherit;
+        border-color: transparent;
+        padding-inline-start: 8px;
+      }
     }
   }
 
