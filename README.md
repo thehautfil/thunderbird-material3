@@ -8,6 +8,7 @@ A light and dark Material Design 3 theme for Thunderbird 153 (ESR) and later.
 | --- | --- |
 | ![Mail, purple variant in light mode](screenshots/purple-light-mail.png) | ![Mail, green variant in dark mode](screenshots/green-dark-mail.png) |
 | ![Calendar, coral variant in light mode](screenshots/coral-light-calendar.png) | ![Mail, blue variant in dark mode](screenshots/blue-dark-mail.png) |
+| ![Writing a message, blue variant in dark mode](screenshots/blue-dark-compose.png) | ![Creating an event, purple variant in light mode](screenshots/purple-light-event.png) |
 
 ## Features
 
